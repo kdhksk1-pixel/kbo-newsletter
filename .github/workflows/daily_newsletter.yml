@@ -2,9 +2,8 @@ name: Daily KBO Newsletter
 
 on:
   schedule:
-    # 한국 시간(KST) 매일 오전 8시 = UTC 전날 오후 11시
     - cron: '0 23 * * *'
-  workflow_dispatch: # GitHub 웹사이트에서 수동으로 바로 테스트 실행할 수 있는 버튼 추가
+  workflow_dispatch:
 
 jobs:
   send-newsletter:
@@ -23,9 +22,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: KBO 뉴스레터 실행
-     env:
-       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-       GMAIL_USER: ${{ secrets.GMAIL_USER }}
-       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-       RECEIVER_EMAIL: ${{ secrets.RECEIVER_EMAIL }}
-     run: python main.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECEIVER_EMAIL: ${{ secrets.RECEIVER_EMAIL }}
+        run: python main.py
